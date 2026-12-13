@@ -523,7 +523,8 @@ const CHAINS = [ // the links, a link that does not belong, why
 ];
 const REGIONS = { arktis: ['Arktis', 'runt Nordpolen'], kust: ['Låglänta kuster', 't.ex. Bangladesh'], oar: ['Låga öar', 'i Stilla havet'], rev: ['Korallrev', 't.ex. Australien'],
   glaciar: ['Bergens glaciärer', 'Himalaya, Anderna'], medel: ['Medelhavsområdet', 'Sydeuropa'], sverige: ['Sverige', ''] };
-const AVOID = { kust: ['oar'], oar: ['kust'], glaciar: ['sverige'], sverige: ['glaciar', 'arktis'], arktis: ['sverige'] };
+// places that could both be right for one card are never shown together (coral bleaching also hits the low Pacific islands, shrinking ice is also Arctic)
+const AVOID = { kust: ['oar'], oar: ['kust', 'rev'], rev: ['oar'], glaciar: ['sverige', 'arktis'], sverige: ['glaciar', 'arktis'], arktis: ['sverige', 'glaciar'] };
 const EFFECTS = [
   ['Havsisen runt Nordpolen är på sensommaren mycket mindre än när satellitmätningarna började 1979.', 'arktis', 'Arktis värms upp snabbare än resten av jorden, och havsisen på sensommaren har krympt kraftigt.'],
   ['Isbjörnar jagar säl från havsisen – när isen försvinner tidigt blir jakten svårare.', 'arktis', 'Isbjörnar behöver havsis att jaga från. Kortare issäsong ger mindre mat.'],
